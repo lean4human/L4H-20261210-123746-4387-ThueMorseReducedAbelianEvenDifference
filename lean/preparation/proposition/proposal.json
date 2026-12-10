@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=t(1)t(2)t(3)\\cdots$ be the Thue–Morse word, where $t(i)$ is the parity of the number of ones in the binary expansion of $i-1$.",
+      "id": "thue-morse-letters",
+      "lean_fragment": "def CampbellCurrieRampersadEq11.thueMorse : Nat -> Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty word $w$, let $\\operatorname{red}(w)$ replace each maximal constant run by one copy of its letter.",
+      "id": "run-reduction",
+      "lean_fragment": "def CampbellCurrieRampersadEq11.transition (start : Nat) : Nat :=\n  if CampbellCurrieRampersadEq11.thueMorse start = CampbellCurrieRampersadEq11.thueMorse (start + 1) then 0 else 1\n\nprivate def CampbellCurrieRampersadEq11.alternations : Nat -> Nat -> Nat\n  | 0, _ => 0\n  | edgeCount + 1, start => CampbellCurrieRampersadEq11.transition start + CampbellCurrieRampersadEq11.alternations edgeCount (start + 1)\n\n/-- For a nonempty factor, its run count is one plus its number of adjacent changes. -/\nprivate def CampbellCurrieRampersadEq11.runs (length start : Nat) : Nat :=\n  if length = 0 then 0 else CampbellCurrieRampersadEq11.alternations (length - 1) start + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two factors $v,w$ are equivalent if $\\operatorname{red}(v)$ and $\\operatorname{red}(w)$ contain the same number of zeros and the same number of ones.",
+      "id": "reduced-abelian-equivalence",
+      "lean_fragment": "private def CampbellCurrieRampersadEq11.reducedParikhOf (runCount : Nat) (initial : Bool) : Nat × Nat :=\n  if initial then (runCount / 2, runCount - runCount / 2)\n  else (runCount - runCount / 2, runCount / 2)\n\ndef CampbellCurrieRampersadEq11.reducedParikh (length start : Nat) : Nat × Nat :=\n  CampbellCurrieRampersadEq11.reducedParikhOf (CampbellCurrieRampersadEq11.runs length start) (CampbellCurrieRampersadEq11.thueMorse start)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 1$, let $\\rho(m)$ be the number of equivalence classes of contiguous length-$m$ factors occurring in $t$.",
+      "id": "class-count-all-starts",
+      "lean_fragment": "noncomputable def CampbellCurrieRampersadEq11.reducedAbelianClasses (length : Nat) : Finset (Nat × Nat) := by\n  classical\n  exact ((Finset.range (length + 1)).product (Finset.range (length + 1))).filter\n    fun parikh => ∃ start, CampbellCurrieRampersadEq11.reducedParikh length start = parikh\n\nnoncomputable def CampbellCurrieRampersadEq11.R (length : Nat) : Nat :=\n  (CampbellCurrieRampersadEq11.reducedAbelianClasses length).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n\n$$\n\\left|\\rho(4n+2)-\\rho(4n)\\right|\n=\n\\begin{cases}\n0 & \\text{if } t(n+1)=t(3n+1),\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "equation-11-magnitude",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : Nat), 0 < n →\n    ((CampbellCurrieRampersadEq11.R (4 * n + 2) : Int) - CampbellCurrieRampersadEq11.R (4 * n)).natAbs =\n      if CampbellCurrieRampersadEq11.thueMorse n = CampbellCurrieRampersadEq11.thueMorse (3 * n) then 0 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factors may start at any position of the infinite word. Letter indices in the displayed equation start at $1$. Both factor lengths $4n$ and $4n+2$ are positive.",
+      "id": "index-and-length-assumptions",
+      "lean_fragment": "∀ (n : Nat), 0 < n →\n    ((CampbellCurrieRampersadEq11.R (4 * n + 2) : Int) - CampbellCurrieRampersadEq11.R (4 * n)).natAbs =\n      if CampbellCurrieRampersadEq11.thueMorse n = CampbellCurrieRampersadEq11.thueMorse (3 * n) then 0 else 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fb6d26036404e968c752fd3771e839b68b5fd9b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses exactly the magnitude of the difference of the reduced abelian counts at lengths $4n$ and $4n+2$ for each positive $n$ in terms of the two indicated letters.",
+      "credit": "John M. Campbell, James Currie, and Narad Rampersad posed equation (11) in arXiv:2509.16034v1, section 3, page 15. The cited TrureTuring theorem at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies the later full formal proof of the magnitude assertion.",
+      "motivation": "The authors determine several related reduced complexities and ask for a full recurrence for the Thue–Morse reduced abelian complexity. Equation (11) gives one specific relation at adjacent positive even lengths.",
+      "statement": "Let $t=t(1)t(2)t(3)\\cdots$ be the Thue–Morse word, where $t(i)$ is the parity of the number of ones in the binary expansion of $i-1$. For a nonempty word $w$, let $\\operatorname{red}(w)$ replace each maximal constant run by one copy of its letter. For $m\\ge 1$, let $\\rho(m)$ be the number of equivalence classes of contiguous length-$m$ factors occurring in $t$. Two factors $v,w$ are equivalent if $\\operatorname{red}(v)$ and $\\operatorname{red}(w)$ contain the same number of zeros and the same number of ones.\n\nProve that for every positive integer $n$,\n\n$$\n\\left|\\rho(4n+2)-\\rho(4n)\\right|\n=\n\\begin{cases}\n0 & \\text{if } t(n+1)=t(3n+1),\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "title": "Campbell–Currie–Rampersad equation (11) for reduced abelian complexity"
+    },
+    "zh": {
+      "contribution": "固定命题用指定的两个 Thue–Morse 字母是否相等，精确决定任意正整数 $n$ 对应长度 $4n$ 与 $4n+2$ 的约化阿贝尔复杂度之差的绝对值。",
+      "credit": "式（11）由 John M. Campbell、James Currie 和 Narad Rampersad 在 arXiv:2509.16034v1 第 3 节第 15 页提出。所引 TrureTuring 固定提交中的定理给出了该绝对值命题的完整形式化证明。",
+      "motivation": "作者求出了若干相关的约化复杂度，并提出 Thue–Morse 词的约化阿贝尔复杂度的递推问题。式（11）是其中关于相邻两个正偶数长度的一项具体关系。",
+      "statement": "设 $t=t(1)t(2)t(3)\\cdots$ 为 Thue–Morse 词，其中 $t(i)$ 等于 $i-1$ 的二进制展开中 $1$ 的个数模 $2$。对非空词 $w$，令 $\\operatorname{red}(w)$ 为将每个由相同字母组成的极大连续段缩成一个字母所得的词。对 $m\\ge 1$，记 $\\rho(m)$ 为 $t$ 中实际出现的长度为 $m$ 的连续因子的等价类数。若 $\\operatorname{red}(v)$ 和 $\\operatorname{red}(w)$ 中 $0$ 的个数相同且 $1$ 的个数也相同，就称因子 $v,w$ 等价。\n\n证明对每个正整数 $n$，都有\n\n$$\n\\left|\\rho(4n+2)-\\rho(4n)\\right|\n=\n\\begin{cases}\n0 & t(n+1)=t(3n+1),\\\\\n1 & t(n+1)\\ne t(3n+1).\n\\end{cases}\n$$",
+      "title": "Campbell–Currie–Rampersad 关于 Thue–Morse 约化阿贝尔复杂度的式（11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123746-4387-ThueMorseReducedAbelianEvenDifference",
+  "review_scope": {
+    "boundary_cases": "The n=1 instance is included. The n=0 instance involves an empty factor and lies outside the requested positive lengths, consistent with section 2.1.",
+    "correspondence": {
+      "conclusion": "The absolute integer difference of the class counts is zero when the indicated letters agree, and one otherwise. The letter indices shift by one in Lean.",
+      "correspondence": "The finite count-pair set represents the exact quotient by equivalence under rearrangement of reduced words. Each count is bounded by length, and each realized pair has a factor witness. The conditional equation therefore matches the paper magnitude question.",
+      "definitions": "The reduced word is alternating, with its length equal to one plus the transition count. Its counts of zeros and ones are precisely reducedParikhOf, and reducedAbelianClasses contains all and only realized count pairs.",
+      "hypotheses": "Positive natural n ensures the two factor lengths are positive. All factors are contiguous and their starts range freely over the infinite word.",
+      "reviewer": "site-review-mgTUYAHUJ1ivkaFzTRnWKqAANnbW53FNxjdp-yN1oWM",
+      "scope": "The source question is the magnitude identity for every positive n. The signed evaluation, odd recurrence, multiple-of-four recursion, full recursion and nonautomaticity have separate paper coordinates.",
+      "source_statement": "The fixed paper introduces reduced abelian complexity in equation (4), the one-indexed Thue–Morse word in equation (5), and explicitly leaves equation (11) open in section 3 on page 15. The archived plain-text extraction does not display the magnitude delimiters, while the archive and following separate sign question establish the intended absolute difference."
+    },
+    "dependencies": "All mathematical definitions in Target.lean are explicit and use Mathlib. The pinned external theorem uses identical definitions modulo namespace and is invoked only by the proposed solution.",
+    "domains": "The mathematical length and start arguments use natural numbers, and the letters use Bool. Int subtraction followed by natAbs implements the absolute difference without natural subtraction truncation.",
+    "nonvacuity": "Positive integers exist without bound, and finite factors at start zero exist at every positive length. The candidate set contains their count vectors.",
+    "preparer": "site-publication-3fb6d26036404e968c752fd3771e839b68b5fd9b",
+    "reviewer": "site-review-mgTUYAHUJ1ivkaFzTRnWKqAANnbW53FNxjdp-yN1oWM",
+    "source_sha256": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d",
+    "target_digest": "4e65c63d0bc053d2c21fb8ab2f05f981b0921a1c545521a4ae710ca13e04418f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John M. Campbell",
+      "James Currie",
+      "Narad Rampersad"
+    ],
+    "locator": "§3 (Conclusion), p. 15, equation (11) and the following paragraph.",
+    "path": "README.md",
+    "prior_credit": "Campbell, Currie, and Rampersad posed the equation in arXiv v1. The full positive-length magnitude assertion is supplied by the cited fixed TrureTuring theorem reducedAbelianComplexity_even_difference.",
+    "revision": "3fb6d26036404e968c752fd3771e839b68b5fd9b",
+    "sha256": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d"
+  },
+  "source_digest": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d",
+  "sources": {
+    "README.md": {
+      "sha256": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The parity of the binary digits at a zero-based index. -/\ndef CampbellCurrieRampersadEq11.thueMorse : Nat -> Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity\n\ndef CampbellCurrieRampersadEq11.transition (start : Nat) : Nat :=\n  if CampbellCurrieRampersadEq11.thueMorse start = CampbellCurrieRampersadEq11.thueMorse (start + 1) then 0 else 1\n\nprivate def CampbellCurrieRampersadEq11.alternations : Nat -> Nat -> Nat\n  | 0, _ => 0\n  | edgeCount + 1, start => CampbellCurrieRampersadEq11.transition start + CampbellCurrieRampersadEq11.alternations edgeCount (start + 1)\n\n/-- For a nonempty factor, its run count is one plus its number of adjacent changes. -/\nprivate def CampbellCurrieRampersadEq11.runs (length start : Nat) : Nat :=\n  if length = 0 then 0 else CampbellCurrieRampersadEq11.alternations (length - 1) start + 1\n\n/-- The counts of zeros and ones after each maximal run of identical letters is replaced by one letter. -/\nprivate def CampbellCurrieRampersadEq11.reducedParikhOf (runCount : Nat) (initial : Bool) : Nat × Nat :=\n  if initial then (runCount / 2, runCount - runCount / 2)\n  else (runCount - runCount / 2, runCount / 2)\n\ndef CampbellCurrieRampersadEq11.reducedParikh (length start : Nat) : Nat × Nat :=\n  CampbellCurrieRampersadEq11.reducedParikhOf (CampbellCurrieRampersadEq11.runs length start) (CampbellCurrieRampersadEq11.thueMorse start)\n\n/-- Distinct count pairs for contiguous factors of the given length over all natural starts. -/\nnoncomputable def CampbellCurrieRampersadEq11.reducedAbelianClasses (length : Nat) : Finset (Nat × Nat) := by\n  classical\n  exact ((Finset.range (length + 1)).product (Finset.range (length + 1))).filter\n    fun parikh => ∃ start, CampbellCurrieRampersadEq11.reducedParikh length start = parikh\n\nnoncomputable def CampbellCurrieRampersadEq11.R (length : Nat) : Nat :=\n  (CampbellCurrieRampersadEq11.reducedAbelianClasses length).card\n\n/-- The magnitude conjecture in equation (11) for positive n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat), 0 < n →\n    ((CampbellCurrieRampersadEq11.R (4 * n + 2) : Int) - CampbellCurrieRampersadEq11.R (4 * n)).natAbs =\n      if CampbellCurrieRampersadEq11.thueMorse n = CampbellCurrieRampersadEq11.thueMorse (3 * n) then 0 else 1\n",
+    "state": "preparing",
+    "target_digest": "4e65c63d0bc053d2c21fb8ab2f05f981b0921a1c545521a4ae710ca13e04418f"
+  },
+  "target_id": "proposition"
+}

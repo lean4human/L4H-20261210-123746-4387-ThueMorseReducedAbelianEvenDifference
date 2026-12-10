@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At paper index 1, the digit sum of zero is zero and the Lean recursion returns false.",
+      "clause": "thue-morse-letters",
+      "conclusion": "The letters at paper indices n+1 and 3n+1 are the Bool values at zero-based n and 3*n respectively.",
+      "definitions": "Binary recursion starts at false and XORs each binary digit with its accumulated parity, giving exactly the binary digit sum modulo two.",
+      "dependencies": "Nat.binaryRec and Bool inequality suffice for these letters, with the paper description in equation (5) on page 3.",
+      "hypotheses": "The infinite binary word is fixed by this definition and requires no freestanding assumption about a supplied word.",
+      "nonvacuity": "The word exists at every natural index by total binary recursion, so arbitrary finite starts are available.",
+      "quantifiers": "Every positive paper index i corresponds bijectively to a natural Lean index i−1.",
+      "scope_and_credit": "The definition is the standard Thue–Morse word used by Campbell, Currie and Rampersad in their fixed v1 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one has zero adjacent edges and one run. The auxiliary length-zero branch returns zero and is outside equation (11).",
+      "clause": "run-reduction",
+      "conclusion": "Adding one to the transition count gives precisely the length of the compressed word, whose letters alternate in the binary alphabet.",
+      "definitions": "An edge contributes one exactly if its neighboring letters differ. The first letter starts one run and every such edge starts one further run.",
+      "dependencies": "The definitions depend only on the total letter function and natural recursion, and implement the run definition on page 2.",
+      "hypotheses": "The source reduction requires a nonempty factor, and the requested lengths are positive because n is positive.",
+      "nonvacuity": "For every positive length the prefix at start zero is a genuine factor and has at least one run.",
+      "quantifiers": "For each positive factor length and every natural start, there are exactly length−1 adjacent edges to count.",
+      "scope_and_credit": "This representation of run reduction uses the paper’s binary alphabet and its alternating-letter observation on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For even run count both coordinates agree independently of the first letter. For odd run count the initial letter occurs once more.",
+      "clause": "reduced-abelian-equivalence",
+      "conclusion": "Equality of both count coordinates is equivalent to rearrangement of the reduced words, including the equal reduced-length requirement in equation (4).",
+      "definitions": "If the initial bit is true then ones occupy the odd run positions, giving floor(r/2) zeros and r−floor(r/2) ones. The false case swaps them.",
+      "dependencies": "The formula uses the preceding runs and thueMorse definitions. The pinned odd module proves its correspondence with literal compression at lines 258–265.",
+      "hypotheses": "Binary letters ensure the run-reduced word alternates, so its two letter counts are determined by the run count and initial letter.",
+      "nonvacuity": "The class of every actual factor has a defined pair, for example a one-letter factor starting at zero has pair (1,0).",
+      "quantifiers": "The pair is associated with each factor of a fixed positive length at any natural start, and its equality defines the equivalence relation.",
+      "scope_and_credit": "The paper’s reduced abelian equivalence on page 2, equation (4), is exactly the count-pair equivalence specialized to two letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one the two realized pairs correspond to the distinct letters in the first two positions. No empty-factor convention affects positive lengths.",
+      "clause": "class-count-all-starts",
+      "conclusion": "The existential filter retains a pair exactly when a contiguous factor at some natural start realizes it, and Finset.card counts distinct pairs once each.",
+      "definitions": "The finite set contains distinct realized reduced Parikh vectors, whose cardinality counts one element per reduced abelian class.",
+      "dependencies": "Finite product, filter and classical decidability implement the count. The fixed odd module gives the membership equivalence in lines 427–440 and following.",
+      "hypotheses": "Each compressed letter count is at most the original length, so the candidate range 0 through length contains all actual pairs.",
+      "nonvacuity": "The prefix at start zero exists for any positive length, and its reduced count pair is within the candidate rectangle.",
+      "quantifiers": "For every fixed positive length the existential start ranges over all natural positions in the infinite word.",
+      "scope_and_credit": "The source is equation (4), page 2, together with the frozen assumption allowing factors at every position of the infinite word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=1 case is included, with lengths 4 and 6. The length-zero case n=0 is excluded in accordance with the positive-length convention in section 2.1.",
+      "clause": "equation-11-magnitude",
+      "conclusion": "The natural absolute difference equals zero exactly in the equal-letter case and equals one in the unequal-letter case. One-based n+1 and 3n+1 shift to n and 3*n.",
+      "definitions": "R gives the reduced abelian count and the subtraction is coerced to Int before natAbs, so both signs of the difference are handled.",
+      "dependencies": "The target depends on the preceding explicit definitions. The separately cited pinned theorem has the same positive-n quantifier, Int.natAbs and conditional conclusion.",
+      "hypotheses": "Both 4*n and 4*n+2 are positive for every n in scope. No bound or further condition on n is imposed.",
+      "nonvacuity": "The antecedent 0 < n is satisfied by n=1 and by arbitrarily large natural numbers. Both class counts are defined over the infinite fixed word.",
+      "quantifiers": "The domain is every natural n with 0 < n, exactly the positive integers specified in the frozen manuscript.",
+      "scope_and_credit": "The authors pose equation (11) in section 3, page 15. The archive, following sign question and listed sequence support the magnitude reading. The nonzero sign, full recursion and nonautomaticity are separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible n is one, the first possible start is zero, and no upper cutoff appears in the R definition.",
+      "clause": "index-and-length-assumptions",
+      "conclusion": "The paper comparison of letters and two even lengths is preserved exactly after the index conversion.",
+      "definitions": "One-based letter positions and zero-based implementation indices refer to the same entries, while factor lengths remain unchanged.",
+      "dependencies": "The all-start filter in reducedAbelianClasses supplies the required domain and the explicit positive antecedent supplies the length convention.",
+      "hypotheses": "Positivity of n guarantees positivity of both factor lengths without an additional hypothesis, and starts are unrestricted.",
+      "nonvacuity": "For n=1 start zero already realizes factors at both lengths, so the assumptions describe actual nonempty collections.",
+      "quantifiers": "The universal n ranges over positive naturals and both R evaluations internally quantify over all natural starts.",
+      "scope_and_credit": "The positioning convention is stated on paper page 3 and the empty-factor convention on page 4. Equation (11) remains the precise magnitude question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2525512f616da28fef6b76d2948534b0807bbf175b0c6a12852a68021d2b6afd",
+  "repository": "lean4human/L4H-20261210-123746-4387-ThueMorseReducedAbelianEvenDifference",
+  "reviewer_operation": "site-review-mgTUYAHUJ1ivkaFzTRnWKqAANnbW53FNxjdp-yN1oWM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen statement and assumptions match the original paper’s equations (4) and (5) and the magnitude reading of equation (11) in section 3, page 15. The archived plain-text extraction does not display the outer absolute-value bars, but the fixed archive explicitly supplies them, the immediately following sentence asks for the nonzero sign separately, and the paper’s own sequence (10) has rho(10)−rho(8)=4−5=−1. These facts support the magnitude interpretation, which retains the entire positive-n scope and does not absorb the independently posed sign or recurrence questions. The six anchored clauses account for the word, reduction, equivalence, class count, equation, and assumptions.",
+  "source_digest": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d",
+  "target_id": "proposition"
+}

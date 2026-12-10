@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123746-4387-ThueMorseReducedAbelianEvenDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t=t(1)t(2)t(3)\\cdots$ be the Thue–Morse word, where $t(i)$ is the parity of the number of ones in the binary expansion of $i-1$. For a nonempty word $w$, let $\\operatorname{red}(w)$ replace each maximal constant run by one copy of its letter. For $m\\ge 1$, let $\\rho(m)$ be the number of equivalence classes of contiguous length-$m$ factors occurring in $t$. Two factors $v,w$ are equivalent if $\\operatorname{red}(v)$ and $\\operatorname{red}(w)$ contain the same number of zeros and the same number of ones.\n\nProve that for every positive integer $n$,\n\n$$\n\\left|\\rho(4n+2)-\\rho(4n)\\right|\n=\n\\begin{cases}\n0 & \\text{if } t(n+1)=t(3n+1),\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$",
+          "title": "Campbell–Currie–Rampersad equation (11) for reduced abelian complexity",
+          "value": "At the two even lengths $4n$ and $4n+2$, the reduced abelian class counts agree exactly when the indicated Thue–Morse letters agree. Otherwise they differ by one."
+        },
+        "zh": {
+          "statement": "设 $t=t(1)t(2)t(3)\\cdots$ 为 Thue–Morse 词，其中 $t(i)$ 等于 $i-1$ 的二进制展开中 $1$ 的个数模 $2$。对非空词 $w$，令 $\\operatorname{red}(w)$ 为将每个由相同字母组成的极大连续段缩成一个字母所得的词。对 $m\\ge 1$，记 $\\rho(m)$ 为 $t$ 中实际出现的长度为 $m$ 的连续因子的等价类数。若 $\\operatorname{red}(v)$ 和 $\\operatorname{red}(w)$ 中 $0$ 的个数相同且 $1$ 的个数也相同，就称因子 $v,w$ 等价。\n\n证明对每个正整数 $n$，都有\n\n$$\n\\left|\\rho(4n+2)-\\rho(4n)\\right|\n=\n\\begin{cases}\n0 & t(n+1)=t(3n+1),\\\\\n1 & t(n+1)\\ne t(3n+1).\n\\end{cases}\n$$",
+          "title": "Campbell–Currie–Rampersad 关于 Thue–Morse 约化阿贝尔复杂度的式（11）",
+          "value": "在两个偶数长度 $4n$ 和 $4n+2$ 上，约化阿贝尔等价类的个数相同当且仅当指定的两个 Thue–Morse 字母相同。否则两个计数相差一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John M. Campbell",
+          "James Currie",
+          "Narad Rampersad"
+        ],
+        "locator": "§3 (Conclusion), p. 15, equation (11) and the following paragraph.",
+        "path": "README.md",
+        "prior_credit": "Campbell, Currie, and Rampersad posed the equation in arXiv v1. The full positive-length magnitude assertion is supplied by the cited fixed TrureTuring theorem reducedAbelianComplexity_even_difference.",
+        "revision": "3fb6d26036404e968c752fd3771e839b68b5fd9b",
+        "sha256": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d"
+      },
+      "state": "preparing",
+      "target_digest": "4e65c63d0bc053d2c21fb8ab2f05f981b0921a1c545521a4ae710ca13e04418f"
+    }
+  }
 }

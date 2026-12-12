@@ -24,6 +24,30 @@
           "value": "在两个偶数长度 $4n$ 和 $4n+2$ 上，约化阿贝尔等价类的个数相同当且仅当指定的两个 Thue–Morse 字母相同。否则两个计数相差一。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=1 instance is included. The n=0 instance involves an empty factor and lies outside the requested positive lengths, consistent with section 2.1.",
+        "correspondence": {
+          "conclusion": "The absolute integer difference of the class counts is zero when the indicated letters agree, and one otherwise. The letter indices shift by one in Lean.",
+          "correspondence": "The finite count-pair set represents the exact quotient by equivalence under rearrangement of reduced words. Each count is bounded by length, and each realized pair has a factor witness. The conditional equation therefore matches the paper magnitude question.",
+          "definitions": "The reduced word is alternating, with its length equal to one plus the transition count. Its counts of zeros and ones are precisely reducedParikhOf, and reducedAbelianClasses contains all and only realized count pairs.",
+          "hypotheses": "Positive natural n ensures the two factor lengths are positive. All factors are contiguous and their starts range freely over the infinite word.",
+          "reviewer": "site-review-mgTUYAHUJ1ivkaFzTRnWKqAANnbW53FNxjdp-yN1oWM",
+          "scope": "The source question is the magnitude identity for every positive n. The signed evaluation, odd recurrence, multiple-of-four recursion, full recursion and nonautomaticity have separate paper coordinates.",
+          "source_statement": "The fixed paper introduces reduced abelian complexity in equation (4), the one-indexed Thue–Morse word in equation (5), and explicitly leaves equation (11) open in section 3 on page 15. The archived plain-text extraction does not display the magnitude delimiters, while the archive and following separate sign question establish the intended absolute difference."
+        },
+        "dependencies": "All mathematical definitions in Target.lean are explicit and use Mathlib. The pinned external theorem uses identical definitions modulo namespace and is invoked only by the proposed solution.",
+        "domains": "The mathematical length and start arguments use natural numbers, and the letters use Bool. Int subtraction followed by natAbs implements the absolute difference without natural subtraction truncation.",
+        "evidence": {
+          "audit_sha256": "b6c6bfc82609f69061207451e48a83459ebb3133ed6cd99863f07e46373a7b82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2525512f616da28fef6b76d2948534b0807bbf175b0c6a12852a68021d2b6afd"
+        },
+        "nonvacuity": "Positive integers exist without bound, and finite factors at start zero exist at every positive length. The candidate set contains their count vectors.",
+        "preparer": "site-publication-3fb6d26036404e968c752fd3771e839b68b5fd9b",
+        "reviewer": "site-review-mgTUYAHUJ1ivkaFzTRnWKqAANnbW53FNxjdp-yN1oWM",
+        "source_sha256": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d",
+        "target_digest": "4e65c63d0bc053d2c21fb8ab2f05f981b0921a1c545521a4ae710ca13e04418f"
+      },
       "source": {
         "authors": [
           "John M. Campbell",
@@ -36,7 +60,7 @@
         "revision": "3fb6d26036404e968c752fd3771e839b68b5fd9b",
         "sha256": "56352a1831ed5390569ae61646a61dda2e33279448813042638bc3d630974d4d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e65c63d0bc053d2c21fb8ab2f05f981b0921a1c545521a4ae710ca13e04418f"
     }
   }

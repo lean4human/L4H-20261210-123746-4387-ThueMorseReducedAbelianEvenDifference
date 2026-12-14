@@ -14,8 +14,17 @@ private theorem thueMorse_eq_upstream (n : Nat) :
 
 private theorem transition_eq_upstream (start : Nat) :
     CampbellCurrieRampersadEq11.transition start = D5.S1.Words.Complexity.transition start := by
-  simp only [CampbellCurrieRampersadEq11.transition, D5.S1.Words.Complexity.transition,
-    thueMorse_eq_upstream]
+  unfold CampbellCurrieRampersadEq11.transition D5.S1.Words.Complexity.transition
+  by_cases h : D5.S1.Words.Complexity.thueMorse start =
+      D5.S1.Words.Complexity.thueMorse (start + 1)
+  · have hTarget : CampbellCurrieRampersadEq11.thueMorse start =
+        CampbellCurrieRampersadEq11.thueMorse (start + 1) := by
+      simpa only [thueMorse_eq_upstream] using h
+    simp only [if_pos hTarget, if_pos h]
+  · have hTarget : CampbellCurrieRampersadEq11.thueMorse start ≠
+        CampbellCurrieRampersadEq11.thueMorse (start + 1) := by
+      simpa only [thueMorse_eq_upstream] using h
+    simp only [if_neg hTarget, if_neg h]
 
 private theorem alternations_eq_upstream (edges start : Nat) :
     CampbellCurrieRampersadEq11.alternations edges start =
@@ -63,5 +72,16 @@ private theorem complexity_eq_upstream (length : Nat) :
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
   intro n hn
-  simpa only [complexity_eq_upstream, thueMorse_eq_upstream] using
-    D5.S1.Words.Complexity.reducedAbelianComplexity_even_difference n hn
+  have hEven := D5.S1.Words.Complexity.reducedAbelianComplexity_even_difference n hn
+  by_cases h : D5.S1.Words.Complexity.thueMorse n =
+      D5.S1.Words.Complexity.thueMorse (3 * n)
+  · have hTarget : CampbellCurrieRampersadEq11.thueMorse n =
+        CampbellCurrieRampersadEq11.thueMorse (3 * n) := by
+      simpa only [thueMorse_eq_upstream] using h
+    rw [if_pos hTarget]
+    simpa only [complexity_eq_upstream, if_pos h] using hEven
+  · have hTarget : CampbellCurrieRampersadEq11.thueMorse n ≠
+        CampbellCurrieRampersadEq11.thueMorse (3 * n) := by
+      simpa only [thueMorse_eq_upstream] using h
+    rw [if_neg hTarget]
+    simpa only [complexity_eq_upstream, if_neg h] using hEven

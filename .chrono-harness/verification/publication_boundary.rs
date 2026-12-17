@@ -119,14 +119,16 @@ def write_catalogue(path, page):
 
 #[verifier::external]
 fn verify_boundary() {
-    markup::verify();
     // Run the real test modules only after comparing their live inputs with
     // the bytes read by this compilation. The native dep-info binds these
     // same inputs to the fixed candidate.
     let projection_bytes = include_bytes!("../../tools/tbook/publication_boundary.py");
     let acceptance_bytes = include_bytes!("../../tools/ci/harness_accept.py");
-    let sources: [(&str, &[u8]); 23] = [
+    let sources: &[(&str, &[u8])] = &[
         ("tools/node/viz-server.mjs", include_bytes!("../../tools/node/viz-server.mjs")),
+        ("tools/node/viz-common.mjs", include_bytes!("../../tools/node/viz-common.mjs")),
+        ("tools/node/trureturing-lock.mjs", include_bytes!("../../tools/node/trureturing-lock.mjs")),
+        ("tools/node/lean-gid.mjs", include_bytes!("../../tools/node/lean-gid.mjs")),
         ("tools/tests/viz_server_hub.mjs", include_bytes!("../../tools/tests/viz_server_hub.mjs")),
         (PROJECTION, projection_bytes),
         (PRODUCER, include_bytes!("../../tools/tbook/site.py")),
@@ -148,11 +150,16 @@ fn verify_boundary() {
         ("lean/engineering/paper_workflows.py", include_bytes!("../../lean/engineering/paper_workflows.py")),
         (".github/workflows/paper-proof.yml", include_bytes!("../../.github/workflows/paper-proof.yml")),
         (".github/workflows/paper-publish.yml", include_bytes!("../../.github/workflows/paper-publish.yml")),
+        (".github/workflows/layer-lean4human-problem-input.yml", include_bytes!("../../.github/workflows/layer-lean4human-problem-input.yml")),
+        (".github/problem-input.cjs", include_bytes!("../../.github/problem-input.cjs")),
+        (".github/problem-input.json", include_bytes!("../../.github/problem-input.json")),
+        (".github/problem-input.test.cjs", include_bytes!("../../.github/problem-input.test.cjs")),
         ("lean/targets.json", include_bytes!("../../lean/targets.json")),
     ];
-    for (path, bytes) in sources {
+    for &(path, bytes) in sources {
         assert_eq!(std::fs::read(path).expect(path).as_slice(), bytes, "{path} differs from the compiled input");
     }
+    markup::verify();
     let expected = python_projection();
     assert_eq!(expected.as_bytes(), projection_bytes.as_slice(), "{PROJECTION} differs from its verified projection");
     let acceptance = std::str::from_utf8(acceptance_bytes).expect("read Pages acceptance input");
@@ -167,6 +174,9 @@ fn verify_boundary() {
     let hub_test = std::process::Command::new("node")
         .arg("tools/tests/viz_server_hub.mjs").status().expect("test the catalogue HTTP response");
     assert!(hub_test.success(), "catalogue HTTP response test failed");
+    let manuscript_tests = std::process::Command::new("node")
+        .arg("--test").arg(".github/problem-input.test.cjs").status().expect("test manuscript generator");
+    assert!(manuscript_tests.success(), "manuscript generator tests failed");
 
     let interpreter = std::env::var_os("TBOOK_PYTHON").unwrap_or_else(|| "python3".into());
     let executable = std::env::current_exe().expect("locate publication check");
